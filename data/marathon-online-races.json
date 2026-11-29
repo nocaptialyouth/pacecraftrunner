@@ -2,44 +2,12 @@
   "schemaVersion": 1,
   "sourceName": "PLAYATLAS (대체 공개 일정)",
   "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-  "asOf": "2026-11-28",
-  "updatedAt": "2026-11-28T07:03:24.103Z",
+  "asOf": "2026-11-29",
+  "updatedAt": "2026-11-29T06:34:17.474Z",
   "status": "auto",
   "method": "fallback",
   "warning": "마라톤온라인 원본 서버가 접근되지 않아 대체 공개 출처를 참고했습니다.",
   "races": [
-    {
-      "id": "4599ea0df6d4a7e3b25c",
-      "name": "2026 남원 춘향 전국 마라톤대회",
-      "date": "2026-11-28",
-      "url": "https://playatlas.to/ko/events/2026-%EB%82%A8%EC%9B%90-%EC%B6%98%ED%96%A5-%EC%A0%84%EA%B5%AD-%EB%A7%88%EB%9D%BC%ED%86%A4%EB%8C%80%ED%9A%8C",
-      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-      "source": "PLAYATLAS (대체 공개 일정)",
-      "location": "",
-      "courses": [
-        "풀",
-        "하프",
-        "10km",
-        "5km"
-      ],
-      "confidence": "미확인",
-      "status": "pending"
-    },
-    {
-      "id": "5e3111b64aa819ad01c2",
-      "name": "2026 긍정 하프 마라톤",
-      "date": "2026-11-28",
-      "url": "https://playatlas.to/ko/events/2026-%EA%B8%8D%EC%A0%95-%ED%95%98%ED%94%84-%EB%A7%88%EB%9D%BC%ED%86%A4",
-      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-      "source": "PLAYATLAS (대체 공개 일정)",
-      "location": "",
-      "courses": [
-        "하프",
-        "10km"
-      ],
-      "confidence": "미확인",
-      "status": "pending"
-    },
     {
       "id": "63cad0b13fca129b63a4",
       "name": "제1회 가야왕도 김해 전국어울림 마라톤대회",
@@ -205,6 +173,71 @@
       "source": "PLAYATLAS (대체 공개 일정)",
       "location": "",
       "courses": [
+        "10km",
+        "5km"
+      ],
+      "confidence": "미확인",
+      "status": "pending"
+    },
+    {
+      "id": "fdf5b000241fefaf9cb9",
+      "name": "제20회 양산전국하프마라톤대회",
+      "date": "2026-12-06",
+      "url": "https://playatlas.to/ko/events/2026-%EC%A0%9C20%ED%9A%8C-%EC%96%91%EC%82%B0%EC%A0%84%EA%B5%AD%ED%95%98%ED%94%84%EB%A7%88%EB%9D%BC%ED%86%A4%EB%8C%80%ED%9A%8C",
+      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
+      "source": "PLAYATLAS (대체 공개 일정)",
+      "location": "",
+      "courses": [
+        "하프",
+        "10km",
+        "5km"
+      ],
+      "confidence": "미확인",
+      "status": "pending"
+    },
+    {
+      "id": "d6fbf49102d3dadc9ca2",
+      "name": "제5회 밤섬 마라톤",
+      "date": "2026-12-13",
+      "url": "https://playatlas.to/ko/events/%EC%A0%9C5%ED%9A%8C-%EB%B0%A4%EC%84%AC-%EB%A7%88%EB%9D%BC%ED%86%A4",
+      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
+      "source": "PLAYATLAS (대체 공개 일정)",
+      "location": "",
+      "courses": [
+        "하프",
+        "10km",
+        "5km"
+      ],
+      "confidence": "미확인",
+      "status": "pending"
+    },
+    {
+      "id": "221be78438dc50aa86d8",
+      "name": "제36회 진주마라톤",
+      "date": "2026-12-13",
+      "url": "https://playatlas.to/ko/events/%EC%A0%9C36%ED%9A%8C-%EC%A7%84%EC%A3%BC%EB%A7%88%EB%9D%BC%ED%86%A4",
+      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
+      "source": "PLAYATLAS (대체 공개 일정)",
+      "location": "",
+      "courses": [
+        "풀",
+        "하프",
+        "10km",
+        "5km"
+      ],
+      "confidence": "미확인",
+      "status": "pending"
+    },
+    {
+      "id": "65b02a2028f3c6c29158",
+      "name": "2026 시즌마감마라톤대회",
+      "date": "2026-12-13",
+      "url": "https://playatlas.to/ko/events/2026-%EC%8B%9C%EC%A6%8C%EB%A7%88%EA%B0%90%EB%A7%88%EB%9D%BC%ED%86%A4%EB%8C%80%ED%9A%8C",
+      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
+      "source": "PLAYATLAS (대체 공개 일정)",
+      "location": "",
+      "courses": [
+        "하프",
         "10km",
         "5km"
       ],
