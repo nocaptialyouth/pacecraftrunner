@@ -2,106 +2,12 @@
   "schemaVersion": 1,
   "sourceName": "PLAYATLAS (대체 공개 일정)",
   "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-  "asOf": "2026-11-29",
-  "updatedAt": "2026-11-29T06:34:17.474Z",
+  "asOf": "2026-12-02",
+  "updatedAt": "2026-12-01T15:11:18.485Z",
   "status": "auto",
   "method": "fallback",
   "warning": "마라톤온라인 원본 서버가 접근되지 않아 대체 공개 출처를 참고했습니다.",
   "races": [
-    {
-      "id": "63cad0b13fca129b63a4",
-      "name": "제1회 가야왕도 김해 전국어울림 마라톤대회",
-      "date": "2026-11-29",
-      "url": "https://playatlas.to/ko/events/%EC%A0%9C1%ED%9A%8C-%EA%B0%80%EC%95%BC%EC%99%95%EB%8F%84-%EA%B9%80%ED%95%B4-%EC%A0%84%EA%B5%AD%EC%96%B4%EC%9A%B8%EB%A6%BC-%EB%A7%88%EB%9D%BC%ED%86%A4%EB%8C%80%ED%9A%8C",
-      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-      "source": "PLAYATLAS (대체 공개 일정)",
-      "location": "",
-      "courses": [
-        "하프",
-        "10km",
-        "5km"
-      ],
-      "confidence": "미확인",
-      "status": "pending"
-    },
-    {
-      "id": "8545440939c11ce03095",
-      "name": "제2회 천안독립기념관 마라톤대회",
-      "date": "2026-11-29",
-      "url": "https://playatlas.to/ko/events/%EC%A0%9C2%ED%9A%8C-%EC%B2%9C%EC%95%88%EB%8F%85%EB%A6%BD%EA%B8%B0%EB%85%90%EA%B4%80-%EB%A7%88%EB%9D%BC%ED%86%A4%EB%8C%80%ED%9A%8C",
-      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-      "source": "PLAYATLAS (대체 공개 일정)",
-      "location": "",
-      "courses": [
-        "65km",
-        "10km",
-        "5km"
-      ],
-      "confidence": "미확인",
-      "status": "pending"
-    },
-    {
-      "id": "d69c5917f56a21b0a836",
-      "name": "제14회 안중근 평화 마라톤",
-      "date": "2026-11-29",
-      "url": "https://playatlas.to/ko/events/%EC%A0%9C14%ED%9A%8C-%EC%95%88%EC%A4%91%EA%B7%BC-%ED%8F%89%ED%99%94-%EB%A7%88%EB%9D%BC%ED%86%A4",
-      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-      "source": "PLAYATLAS (대체 공개 일정)",
-      "location": "",
-      "courses": [
-        "10km",
-        "5km"
-      ],
-      "confidence": "미확인",
-      "status": "pending"
-    },
-    {
-      "id": "0103ac98f0292065a6b4",
-      "name": "2026 정읍공동체 프리마켓 마라톤",
-      "date": "2026-11-29",
-      "url": "https://playatlas.to/ko/events/2026-%EC%A0%95%EC%9D%8D%EA%B3%B5%EB%8F%99%EC%B2%B4-%ED%94%84%EB%A6%AC%EB%A7%88%EC%BC%93-%EB%A7%88%EB%9D%BC%ED%86%A4",
-      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-      "source": "PLAYATLAS (대체 공개 일정)",
-      "location": "",
-      "courses": [
-        "10km",
-        "5km"
-      ],
-      "confidence": "미확인",
-      "status": "pending"
-    },
-    {
-      "id": "ec52fa8486ef4b80fc2a",
-      "name": "2026 원주 치악마라톤",
-      "date": "2026-11-29",
-      "url": "https://playatlas.to/ko/events/2026-%EC%9B%90%EC%A3%BC-%EC%B9%98%EC%95%85%EB%A7%88%EB%9D%BC%ED%86%A4",
-      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-      "source": "PLAYATLAS (대체 공개 일정)",
-      "location": "",
-      "courses": [
-        "하프",
-        "10km",
-        "5km"
-      ],
-      "confidence": "미확인",
-      "status": "pending"
-    },
-    {
-      "id": "e1ef659c5b0dd9b561f8",
-      "name": "2026 서울사랑마라톤",
-      "date": "2026-11-29",
-      "url": "https://playatlas.to/ko/events/2026-%EC%84%9C%EC%9A%B8%EC%82%AC%EB%9E%91%EB%A7%88%EB%9D%BC%ED%86%A4",
-      "sourceUrl": "https://playatlas.to/ko/events/marathon/upcoming",
-      "source": "PLAYATLAS (대체 공개 일정)",
-      "location": "",
-      "courses": [
-        "하프",
-        "10km",
-        "5km"
-      ],
-      "confidence": "미확인",
-      "status": "pending"
-    },
     {
       "id": "33d3fa60ce84106d6269",
       "name": "제23회 한강시민마라톤",
