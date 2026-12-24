@@ -30,3 +30,7 @@ ol.src{font-size:14px;color:var(--muted)}
 footer.site{border-top:1px solid var(--line);background:var(--card);font-size:14px;color:var(--muted)}
 footer.site .in{padding-top:18px;padding-bottom:28px}
 footer.site a{margin-right:14px}
+body{background-image:radial-gradient(900px 420px at 0% -10%,rgba(99,102,241,.12),transparent 62%),radial-gradient(700px 380px at 100% 0%,rgba(20,184,166,.08),transparent 60%);background-attachment:fixed;background-repeat:no-repeat}
+main h1{padding-bottom:6px}
+.pc-season-toggle{position:fixed;left:12px;bottom:12px;z-index:36;font:700 12px/1 Pretendard,system-ui,sans-serif;padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;opacity:.92}
+@media print{#pc-season-canvas,.pc-season-toggle{display:none!important}}
