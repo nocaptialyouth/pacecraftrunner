@@ -2883,9 +2883,9 @@
     const carboMealGuide = document.getElementById('carboload-meal-guide');
     if (carboWeightBadge && carboCards && carboMealGuide) {
       carboWeightBadge.textContent = `${state.height}cm · ${state.weight}kg 기준`;
-      const carbPerKg = state.targetDist > 30 ? 8.5 : state.targetDist > 15 ? 6.8 : 5.2;
+      const carbPerKg = state.targetDist > 15 ? 10 : 7; // ACSM 2016: 10~12 g/kg (36~48h, >90min), shorter events 7~12 g/kg
       const dailyTargetCarb = Math.round(state.weight * carbPerKg);
-      const threeDayTotalCarb = dailyTargetCarb * 3;
+      const threeDayTotalCarb = dailyTargetCarb * 2;
       const raceDayGels = state.targetDist > 30 ? 6 : state.targetDist > 15 ? 3 : 2;
       const recommendedBoxSize = (raceDayGels + 4) >= 10 ? '20포 대용량 박스 (훈련 리허설 + 대회 당일)' : '10포 레이스 세트';
 
@@ -2895,14 +2895,14 @@
 
       carboCards.innerHTML = `
         <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">일일 목표 탄수화물 (D-3~D-1)</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">하루 목표 탄수화물 (대회 전 36~48시간)</div>
           <div class="text-lg font-mono font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">${dailyTargetCarb}g / 일</div>
           <div class="text-[10px] text-slate-400">체중 1kg당 ${carbPerKg}g 로딩</div>
         </div>
         <div class="p-3 rounded-xl bg-brand-500/10 border border-brand-500/20">
-          <div class="text-[11px] text-slate-500 dark:text-slate-400">3일 누적 글리코겐 충전량</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">2일 누적 탄수화물</div>
           <div class="text-lg font-mono font-extrabold text-brand-600 dark:text-brand-400 mt-0.5">${threeDayTotalCarb.toLocaleString()}g</div>
-          <div class="text-[10px] text-slate-400">간·근육 글리코겐 100% 포화</div>
+          <div class="text-[10px] text-slate-400">ACSM 2016 권고 10~12g/kg 기준</div>
         </div>
         <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 col-span-2 sm:col-span-1">
           <div class="text-[11px] text-slate-500 dark:text-slate-400">필요 에너지젤 수량 (리허설+실전)</div>
@@ -3345,6 +3345,30 @@
     });
   }
 
+
+  // 뉴스 카드 표시용: 외부 검색 결과로 가는 항목은 '검색 바로가기'로 표시하고, 모든 텍스트를 이스케이프합니다.
+  function pcEsc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+  function pcSafeUrl(u) { const t = String(u || '').trim(); return /^https:\/\//i.test(t) ? pcEsc(t) : ''; }
+  function isSearchUrl(u) { return /(search\.naver\.com|section\.blog\.naver\.com\/Search|google\.[a-z.]+\/search|youtube\.com\/results)/i.test(String(u || '')); }
+  function newsView(raw) {
+    const item = raw || {};
+    const primary = item.naverBlogUrl || item.naverUrl || item.googleUrl || item.url || '';
+    const shortcut = isSearchUrl(primary);
+    const kw = (item.searchKw || String(item.title || '').replace(/^\[[^\]]*\]\s*/, '')).trim();
+    return {
+      id: pcEsc(item.id), rank: item.rank, category: item.category,
+      badgeColor: pcEsc(item.badgeColor),
+      categoryLabel: pcEsc(shortcut ? '🔎 검색 바로가기' : (item.categoryLabel || '러닝 정보')),
+      date: pcEsc(shortcut ? '외부 검색' : (item.date || '')),
+      title: pcEsc(shortcut ? `“${kw}” 검색 결과 보기` : item.title),
+      snippet: pcEsc(shortcut ? `‘${kw}’로 찾은 외부 글 목록을 새 창에서 엽니다. 이 사이트가 쓴 글이나 특정 글의 요약이 아닙니다.` : item.snippet),
+      source: pcEsc(shortcut ? '네이버·구글 검색 결과' : item.source),
+      tags: (item.tags || []).map(pcEsc),
+      naverBlogUrl: pcSafeUrl(item.naverBlogUrl), naverUrl: pcSafeUrl(item.naverUrl), googleUrl: pcSafeUrl(item.googleUrl),
+      youtubeUrl: pcSafeUrl(item.youtubeUrl), url: pcSafeUrl(item.url)
+    };
+  }
+
   // 우측 사이드바: 오늘의 실시간 러닝 핫뉴스 TOP 4 + 인기 유튜브 추천 TOP 2 위젯 (공백 완벽 채움 & 실시간 연동)
   function renderRightSidebarWidgets() {
     // 1. 오늘의 러닝 핫뉴스 TOP 4
@@ -3353,7 +3377,7 @@
       const top4 = (runningNewsList && runningNewsList.length > 0)
         ? runningNewsList.slice(0, 4)
         : (DEFAULT_RUNNING_NEWS || []).slice(0, 4);
-      rightNewsList.innerHTML = top4.map(item => `
+      rightNewsList.innerHTML = top4.map(newsView).map(item => `
         <a href="${item.naverBlogUrl || item.naverUrl || item.googleUrl || '#'}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 transition flex flex-col gap-1 group cursor-pointer" title="${item.title}">
           <div class="flex items-center justify-between text-[10px]">
             <span class="px-1.5 py-0.5 rounded font-extrabold ${item.badgeColor || 'bg-brand-500/10 text-brand-600'}">${item.categoryLabel || '러닝뉴스'}</span>
@@ -4076,6 +4100,7 @@
 
     const email = getLoggedAdminEmail();
     const approved = isCurrentAdminApproved();
+    document.documentElement.classList.toggle('pc-admin', !!(approved && email));
 
     if (approved && email) {
       if (loginView) loginView.classList.add('hidden');
@@ -4700,7 +4725,7 @@ ${content}
     const rightNewsList = document.getElementById('right-sidebar-news-list');
     if (rightNewsList) {
       const top4 = (runningNewsList || []).slice(0, 4);
-      rightNewsList.innerHTML = top4.map(item => `
+      rightNewsList.innerHTML = top4.map(newsView).map(item => `
         <a href="${item.naverBlogUrl || item.naverUrl || item.googleUrl || '#'}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 transition flex flex-col gap-1 group cursor-pointer">
           <div class="flex items-center justify-between text-[10px]">
             <span class="px-1.5 py-0.5 rounded font-extrabold ${item.badgeColor || 'bg-brand-500/10 text-brand-600'}">${item.categoryLabel || '러닝뉴스'}</span>
@@ -6133,7 +6158,7 @@ ${content}
     });
 
     if (countBadge) {
-      countBadge.textContent = `TOP ${filtered.length}선 실시간`;
+      countBadge.textContent = `${filtered.length}개 주제`;
     }
 
     if (filtered.length === 0) {
@@ -6151,7 +6176,7 @@ ${content}
     const rightNewsList = document.getElementById('right-sidebar-news-list');
     if (rightNewsList) {
       const top4 = (runningNewsList || []).slice(0, 4);
-      rightNewsList.innerHTML = top4.map(item => `
+      rightNewsList.innerHTML = top4.map(newsView).map(item => `
         <a href="${item.naverBlogUrl || item.naverUrl || item.googleUrl || '#'}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 transition flex flex-col gap-1 group cursor-pointer">
           <div class="flex items-center justify-between text-[10px]">
             <span class="px-1.5 py-0.5 rounded font-extrabold ${item.badgeColor || 'bg-brand-500/10 text-brand-600'}">${item.categoryLabel || '러닝뉴스'}</span>
@@ -6162,12 +6187,13 @@ ${content}
       `).join('');
     }
 
-    container.innerHTML = filtered.map((item, idx) => {
+    container.innerHTML = filtered.map((rawItem, idx) => {
+      const item = newsView(rawItem);
       const rankNum = item.rank || (idx + 1);
       const isTop3 = rankNum <= 3;
       const rankBadge = isTop3
-        ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-2xs">🔥 TOP ${String(rankNum).padStart(2, '0')}</span>`
-        : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">TOP ${String(rankNum).padStart(2, '0')}</span>`;
+        ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-2xs">#${String(rankNum).padStart(2, '0')}</span>`
+        : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">#${String(rankNum).padStart(2, '0')}</span>`;
 
       const tagsHtml = (item.tags || []).map(t => `<span class="text-[11px] font-bold text-blue-600 dark:text-blue-400">${t}</span>`).join(' ');
 

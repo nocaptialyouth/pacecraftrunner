@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VDOT란? 최근 기록으로 마라톤 페이스를 정하는 방법 | Pacecraft Runner</title>
+<meta name="description" content="Jack Daniels의 VDOT 공식이 무엇인지, 10km 기록으로 하프·풀코스 기록과 훈련 페이스를 어떻게 계산하는지 예시와 함께 설명합니다." />
+<link rel="canonical" href="https://pacecraftrunner.vercel.app/guides/vdot-guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://pacecraftrunner.vercel.app/guides/vdot-guide.html" />
+<meta property="og:title" content="VDOT란? 최근 기록으로 마라톤 페이스를 정하는 방법" />
+<meta property="og:description" content="Jack Daniels의 VDOT 공식이 무엇인지, 10km 기록으로 하프·풀코스 기록과 훈련 페이스를 어떻게 계산하는지 예시와 함께 설명합니다." />
+<meta property="og:locale" content="ko_KR" />
+<meta name="google-adsense-account" content="ca-pub-8777128879154634" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8777128879154634" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/pages.css?v=20261224" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"VDOT란? 최근 기록으로 마라톤 페이스를 정하는 방법","description":"Jack Daniels의 VDOT 공식이 무엇인지, 10km 기록으로 하프·풀코스 기록과 훈련 페이스를 어떻게 계산하는지 예시와 함께 설명합니다.","inLanguage":"ko-KR","dateModified":"2026-12-24","mainEntityOfPage":"https://pacecraftrunner.vercel.app/guides/vdot-guide.html","author":{"@type":"Organization","name":"Pacecraft Runner"},"publisher":{"@type":"Organization","name":"Pacecraft Runner"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="site"><div class="in"><a class="logo" href="/">🏃 Pacecraft Runner</a><nav aria-label="사이트 메뉴"><a href="/">계산기</a><a href="/guides/">러닝 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></nav></div></header>
+<main id="content">
+<h1>VDOT란? 최근 기록으로 마라톤 페이스를 정하는 방법</h1>
+<p class="meta">최종 수정: 2026년 12월 24일</p>
+
+<p>VDOT는 미국의 달리기 코치이자 운동생리학자인 잭 대니얼스(Jack Daniels)가 지미 길버트(Jimmy Gilbert)와 함께 만든 지표입니다. 최근 대회 기록 하나로 그 러너의 현재 달리기 능력을 하나의 숫자로 나타내고, 그 숫자로 다른 거리의 예상 기록과 훈련 페이스를 정합니다. Pacecraft Runner의 계산기도 이 공식을 그대로 씁니다.</p>
+
+<h2>VDOT는 어떻게 계산하나요</h2>
+<p>계산은 두 단계입니다. 먼저 달린 속도(미터/분)로 그 속도를 내는 데 드는 산소 소비량을 구합니다. 다음으로 그 시간 동안 최대 능력의 몇 %를 유지할 수 있는지를 시간에 따라 구하고, 앞의 값을 이 비율로 나눕니다.</p>
+<div class="box">
+<p><strong>산소 소비량</strong> = −4.60 + 0.182258 × v + 0.000104 × v² (v = 미터/분)</p>
+<p><strong>유지 가능 비율</strong> = 0.8 + 0.1894393 × e<sup>−0.012778 t</sup> + 0.2989558 × e<sup>−0.1932605 t</sup> (t = 분)</p>
+<p><strong>VDOT</strong> = 산소 소비량 ÷ 유지 가능 비율</p>
+</div>
+<p>VDOT는 실험실에서 잰 최대산소섭취량(VO₂max)과 같은 값이 아닙니다. 기록에서 거꾸로 계산한 "실전 능력 지수"에 가깝습니다. 그래서 러닝 효율이 좋은 사람은 실제 VO₂max보다 VDOT가 높게 나오기도 합니다.</p>
+
+<h2>예시: 10km 50분 러너</h2>
+<p>10km를 50분 00초에 달린 러너를 위 공식에 넣으면 VDOT는 약 40.0입니다. 같은 VDOT로 다른 거리의 기록을 거꾸로 풀면 다음과 같습니다.</p>
+<table>
+<tr><th>거리</th><th>VDOT 40.0 기준 예상 기록</th></tr>
+<tr><td>10km</td><td>50:00 (입력 기록)</td></tr>
+<tr><td>하프 (21.0975km)</td><td>약 1:50:52</td></tr>
+<tr><td>풀코스 (42.195km)</td><td>약 3:49:34</td></tr>
+</table>
+<p>계산기는 같은 VDOT로 훈련 페이스도 냅니다. 이 사이트는 VDOT의 65~74%를 이지런(E), 81%를 마라톤 페이스(M), 88%를 역치 페이스(T), 97.5%를 인터벌 페이스(I)로 잡습니다. VDOT 40.0이면 E는 km당 약 5분51초~6분29초, M은 약 5분26초, T는 약 5분05초, I는 약 4분41초입니다.</p>
+
+<h2>예상 기록이 실제와 다른 이유</h2>
+<p>VDOT의 "동등 기록"은 그 거리에 맞는 훈련을 충분히 했다는 전제로 나온 값입니다. 10km 대회 기록은 좋아도 장거리 훈련이 적으면 풀코스 후반에 페이스가 크게 떨어질 수 있습니다. 반대로 장거리 훈련을 많이 한 러너는 풀코스에서 예상과 비슷하거나 더 좋은 기록을 내기도 합니다.</p>
+<ul>
+<li>가장 최근의, 전력으로 달린 대회 기록을 넣을수록 정확합니다.</li>
+<li>더위, 언덕, 바람이 있었던 대회 기록은 실제 능력보다 낮게 계산됩니다.</li>
+<li>풀코스 목표는 하프 기록으로 계산하는 편이 10km 기록보다 현실에 가깝습니다.</li>
+</ul>
+
+<h2>계산기에서 해 보기</h2>
+<p>메인 계산기의 "최근 기록 입력"에 종목과 시간을 넣으면 VDOT, 훈련 페이스, 목표 대회의 5km 구간 통과 시간표가 함께 나옵니다.</p>
+<p><a class="cta" href="/">VDOT 계산기 열기</a></p>
+
+<h2>참고 자료</h2>
+<ol class="src">
+<li>Daniels J, Gilbert J. <em>Oxygen Power: Performance Tables for Distance Runners</em>. 1979.</li>
+<li>Daniels J. <em>Daniels' Running Formula</em> (3rd ed.). Human Kinetics, 2014.</li>
+</ol>
+<h2>다른 가이드</h2><ul><li><a href="/guides/marathon-pacing-strategy.html">마라톤 페이스 전략: 이븐·네거티브·포지티브 스플릿 비교</a></li><li><a href="/guides/marathon-fueling.html">마라톤 에너지젤·수분 보급 기본: 시간당 탄수화물과 카페인</a></li><li><a href="/guides/carb-loading.html">마라톤 카보로딩(탄수화물 로딩) 방법과 체중별 계산</a></li><li><a href="/guides/heart-rate-zones.html">카보넨 공식으로 러닝 심박수 존 계산하기</a></li><li><a href="/guides/how-to-use.html">Pacecraft Runner 사용법: 기록 입력부터 대회 당일 계획표까지</a></li></ul>
+</main>
+<footer class="site"><div class="in">
+<p><a href="/about.html">소개</a><a href="/guides/">러닝 가이드</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a><a href="/contact.html">문의</a></p>
+<p>이 사이트의 계산 결과와 글은 일반적인 참고 정보이며, 의학적 진단이나 개인 맞춤 처방을 대신하지 않습니다.</p>
+<p>© 2026 Pacecraft Runner</p>
+</div></footer>
+</body>
+</html>

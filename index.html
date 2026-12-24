@@ -6,7 +6,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pacecraft Runner | 마라톤 페이스 계산기 & VDOT 레이스 전략 플래너</title>
-  <meta name="description" content="최근 10km·하프·풀코스 기록을 바탕으로 Jack Daniels VDOT 지수, 목표 달성 가능성(%), E/M/T/I 훈련 페이스, 5km 구간별 통과 시간표(스플릿), 체중별 에너지젤·수분 보급 타임라인을 자동 생성하는 마라톤 통합 계산기입니다." />
+  <meta name="description" content="최근 10km·하프·풀코스 기록을 바탕으로 Jack Daniels VDOT 지수, 목표 여유도 지수, E/M/T/I 훈련 페이스, 5km 구간별 통과 시간표(스플릿), 체중별 에너지젤·수분 보급 타임라인을 자동 생성하는 마라톤 통합 계산기입니다." />
   <meta name="keywords" content="마라톤 페이스 계산기, VDOT 계산기, 마라톤 스플릿 계산기, 에너지젤 섭취 타이밍, 서브3 페이스, 서브4 페이스, 하프마라톤 페이스, 네거티브 스플릿, 러닝 훈련 페이스" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://pacecraftrunner.vercel.app/" />
@@ -31,7 +31,7 @@
     "name": "마라톤 페이스 & VDOT 레이스 전략 플래너 PRO",
     "applicationCategory": "HealthApplication, SportsApplication",
     "operatingSystem": "Web",
-    "description": "Jack Daniels VDOT 공식에 기반한 마라톤 목표 달성 가능성 진단, 5km 구간별 스플릿 시간표 및 스포츠 영양학 에너지젤 보급 타임라인 생성 웹 애플리케이션",
+    "description": "Jack Daniels VDOT 공식에 기반한 마라톤 목표 페이스 분석, 5km 구간별 스플릿 시간표 및 스포츠 영양학 에너지젤 보급 타임라인 생성 웹 애플리케이션",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -47,7 +47,7 @@
   <!-- Pretendard 웹폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- 분리된 커스텀 스타일시트 -->
-  <link rel="stylesheet" href="./style.css?v=20261110-chartfix2" />
+  <link rel="stylesheet" href="./style.css?v=20261224-adsense" />
 
   <script>
     tailwind.config = {
@@ -78,7 +78,7 @@
   <!-- 상단 고정 네비게이션 바 (애드센스 심사 시 명확한 사이트 탐색 구조 제공) -->
   <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-[1440px] mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2 font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
+      <a href="/" class="flex items-center gap-2 font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
         <span class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center text-sm">🏃</span>
         <span>Pacecraft <span class="text-brand-600 dark:text-brand-400">Runner</span></span>
       </a>
@@ -92,6 +92,7 @@
         <a href="#gear-section" onclick="switchDashboardTab('tab-gear'); return false;" class="hover:text-brand-600 dark:hover:text-brand-400 transition">추천 레이스 기어</a>
         <a href="#checklist-section" onclick="switchDashboardTab('tab-checklist'); return false;" class="hover:text-brand-600 dark:hover:text-brand-400 transition">대회 체크리스트</a>
         <a href="#faq-section" onclick="switchDashboardTab('tab-faq'); return false;" class="hover:text-brand-600 dark:hover:text-brand-400 transition">FAQ</a>
+        <a href="/guides/" class="hover:text-brand-600 dark:hover:text-brand-400 transition">📘 러닝 가이드</a>
         <a href="#youtube-section" onclick="switchDashboardTab('tab-youtube'); return false;" class="hover:text-brand-600 dark:hover:text-brand-400 transition text-red-500 dark:text-red-400 font-extrabold">🎬 러닝 특강</a>
       </div>
 
@@ -157,9 +158,9 @@
             type="button"
             onclick="switchDashboardTab('tab-news')"
             class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-1.5 cursor-pointer"
-            title="네이버 &amp; 구글 실시간 데일리 러닝 뉴스 &amp; 핫이슈 TOP 20 바로가기"
+            title="러닝 주제별 네이버·구글·유튜브 검색 바로가기"
           >
-            <span>📰 데일리 러닝뉴스 TOP 20 ↗</span>
+            <span>📰 러닝 주제 검색 바로가기 ↗</span>
           </button>
         </div>
       </div>
@@ -272,7 +273,7 @@
             </button>
             <button type="button" data-dash-tab="tab-news" onclick="switchDashboardTab('tab-news')" class="dash-tab-btn dash-pc-btn w-full px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2.5 text-left">
               <span class="text-sm">📰</span>
-              <span>10. 데일리 러닝뉴스 TOP 20</span>
+              <span>10. 러닝 주제 검색 바로가기</span>
             </button>
           </nav>
         </div>
@@ -287,7 +288,7 @@
         </div>
 
         <!-- 최고 관리자 상태 & 승인/문의 신청 -->
-        <div id="sidebar-admin-status-box" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-[11px] space-y-2">
+        <div id="sidebar-admin-status-box" class="admin-only p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 text-[11px] space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-slate-800 dark:text-slate-200">👑 관리자 권한</span>
             <span id="left-admin-status-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300">미인증 (게스트)</span>
@@ -993,13 +994,13 @@
               <span class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                 📝 대회 기타 메모 &amp; 주요 공지
               </span>
-              <span id="admin-auth-status-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold">Firebase Google 인증 관리자 전용</span>
+              <span id="admin-auth-status-badge" class="admin-only text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold">Firebase Google 인증 관리자 전용</span>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="open-contact-modal-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/40 hover:bg-brand-100 dark:hover:bg-brand-900/60 border border-brand-200 dark:border-brand-800 transition">
-                <span>✉️ 문의·승인신청</span>
+                <span>✉️ 문의하기</span>
               </button>
-              <button id="admin-memo-edit-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300/70 dark:border-slate-700 transition">
+              <button id="admin-memo-edit-btn" type="button" class="admin-only inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300/70 dark:border-slate-700 transition">
                 <span>🔒 관리자 인증</span>
               </button>
             </div>
@@ -1084,7 +1085,7 @@
           <a href="#lab-weather" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">2. 🌡️ 날씨 페이스 보정</a>
           <a href="#lab-outfit" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">3. 🎽 기온별 러닝 복장</a>
           <a href="#lab-paceband" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">4. ⌚ 손목 페이스 밴드</a>
-          <a href="#lab-carboload" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">5. 🍙 3일 카보로딩 계산기</a>
+          <a href="#lab-carboload" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">5. 🍙 카보로딩 계산기</a>
           <a href="#lab-hr-zone" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">6. ❤️ 심박수 존(Zone 1~5)</a>
           <a href="#lab-cadence" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">7. 👟 키·보폭·케이던스</a>
           <a href="#lab-weight-sim" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">8. 📉 체중 감량 시뮬레이터</a>
@@ -1209,13 +1210,13 @@
         <div id="lab-carboload" class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <h3 class="text-base font-extrabold">🍙 5. 대회 전 3일 '카보로딩(탄수화물 로딩)' 계산기</h3>
+              <h3 class="text-base font-extrabold">🍙 5. 대회 전 '카보로딩(탄수화물 로딩)' 계산기</h3>
               <span id="carboload-weight-badge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400">
                 68kg 기준
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
-              근육과 간에 글리코겐을 100% 가득 채우기 위해 대회 D-3일부터 매일 섭취해야 할 탄수화물 양(g)과 실전 식단 환산표입니다.
+              미국스포츠의학회(ACSM 2016) 권고에 따라 대회 전 36~48시간 동안 하루에 먹을 탄수화물 양(g)과 식단 환산 예시입니다. <a href="/guides/carb-loading.html" class="underline">카보로딩 가이드</a>
             </p>
 
             <div id="carboload-summary-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-3"></div>
@@ -1428,10 +1429,10 @@
             <span id="cta-tier-badge">⚡ Sub-3:30 (3시간 30분 · 4'58"/km) 베스트 픽</span>
           </div>
           <h2 class="text-lg font-extrabold" id="cta-headline">
-            목표 달성 확률을 높여주는 베스트 픽 에너지젤 &amp; 레이스 기어
+            목표 페이스별 추천 에너지젤 &amp; 레이스 기어
           </h2>
           <p id="cta-summary-text" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            마스터즈 러너들의 목표 기록 달성을 위해 가장 많이 선택받는 검증된 보급품과 수납 기어 조합입니다.
+            목표 기록에 맞춰 대회를 준비할 때 함께 살펴볼 만한 보급품과 수납 기어를 모았습니다. 일부는 제휴 링크이며, 제품 선택은 직접 사용해 보고 결정하세요.
           </p>
         </div>
 
@@ -1484,7 +1485,7 @@
               🛒 마라톤 준비물 전체 파트너 스토어 바로가기 (쿠팡 파트너스 &amp; 네이버 커넥트)
             </h3>
             <p class="text-[11px] text-slate-400 mt-0.5" id="total-link-count-badge">
-              총 56개 추천 링크 (쿠팡 12종 + 네이버 커넥트 44종) · ✏️ 버튼으로 상품명/분류를 해당 링크에 맞게 즉시 변경할 수 있습니다
+              총 56개 추천 링크 (쿠팡 12종 + 네이버 커넥트 44종)
             </p>
           </div>
 
@@ -1492,7 +1493,7 @@
           <button
             id="toggle-link-manager-btn"
             type="button"
-            class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 border border-brand-200 dark:border-brand-800 hover:bg-brand-100 transition"
+            class="admin-only self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 border border-brand-200 dark:border-brand-800 hover:bg-brand-100 transition"
           >
             <span>➕ 내 제휴 링크 / 사이트 직접 추가·관리 열기</span>
           </button>
@@ -1596,7 +1597,7 @@
         </div>
 
         <!-- [실시간 제휴 링크 & 사이트 자동 감지 등록 패널] -->
-        <div id="link-manager-panel" class="hidden mb-5 p-4 sm:p-5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 border border-brand-500/30 space-y-4">
+        <div id="link-manager-panel" class="admin-only hidden mb-5 p-4 sm:p-5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 border border-brand-500/30 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
             <div>
               <h4 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1727,7 +1728,7 @@
             <span class="text-brand-500 group-open:rotate-180 transition">▼</span>
           </summary>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
-            VDOT 공식은 러너가 해당 종목에 필요한 충분한 주간 주행거리(마일리지)와 장거리주(LSD)를 소화했다는 전제하에 동등 기록을 산출합니다. 10km 스피드가 뛰어나더라도 월간 주행거리가 150~200km 미만이라면 풀코스 후반 근지구력 저하로 인해 VDOT 예상치보다 10~20분 더 소요될 수 있습니다.
+            VDOT 공식은 러너가 해당 종목에 필요한 충분한 주간 주행거리(마일리지)와 장거리주(LSD)를 소화했다는 전제하에 동등 기록을 산출합니다. 10km 기록이 좋아도 장거리 훈련이 부족하면 풀코스 후반에 페이스가 떨어져 예상보다 늦게 들어오는 경우가 흔합니다. 풀코스 목표는 하프 기록으로 계산하는 편이 더 현실에 가깝습니다. <a href="/guides/vdot-guide.html" class="text-brand-600 underline">VDOT 가이드 보기</a>
           </p>
         </details>
 
@@ -1737,7 +1738,7 @@
             <span class="text-brand-500 group-open:rotate-180 transition">▼</span>
           </summary>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
-            카페인은 섭취 후 혈중 농도가 최고조에 달하기까지 약 30~45분이 걸립니다. 따라서 가장 피로도가 몰려오는 32~35km 구간에 각성 효과를 얻으려면 <strong>21km(하프) 또는 28km 지점</strong>에서 고카페인 에너지젤을 투입하는 것이 가장 이상적입니다.
+            국제스포츠영양학회(ISSN, 2021)에 따르면 카페인을 먹은 뒤 혈중 농도가 가장 높아지는 시간은 30~120분으로 사람과 제품에 따라 다르고, 연구에서는 운동 60분 전 섭취가 가장 흔했습니다. 효과가 확인된 양은 체중 1kg당 3~6mg입니다. 후반 구간에 효과를 보고 싶다면 그보다 30~60분 앞서 카페인 젤을 먹는 방식을 훈련에서 먼저 시험해 보세요. <a href="/guides/marathon-fueling.html" class="text-brand-600 underline">보급 가이드 보기</a>
           </p>
         </details>
 
@@ -1747,9 +1748,21 @@
             <span class="text-brand-500 group-open:rotate-180 transition">▼</span>
           </summary>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
-            풀길이 카본 레이싱화는 보통 5'00"/km 이내의 빠른 페이스에서 추진력 효율이 극대화되며, 쿠션이 좁고 반발력이 강해 4시간 이상 주행하는 러너에게는 후반부 발목 및 종아리 피로를 가중시킬 수 있습니다. 4시간 이상 완주 목표라면 안정적인 맥스 쿠션화나 하이브리드 트레이너화를 추천합니다.
+            카본 플레이트 레이싱화는 빠른 페이스에서 쓰도록 설계된 제품이 많고, 바닥이 좁고 불안정하게 느껴질 수 있어 사람에 따라 종아리·발목이 더 피로하다고 느끼기도 합니다. 처음 신는다면 대회 전에 장거리 훈련에서 여러 번 신어 보고, 불편하면 익숙한 쿠션화를 신는 편이 안전합니다.
           </p>
         </details>
+
+        <div class="p-4 rounded-xl bg-brand-50 dark:bg-brand-950/30 border border-brand-200/60 dark:border-brand-800/50">
+          <h3 class="font-extrabold text-sm text-slate-900 dark:text-white mb-2">📘 더 자세한 러닝 가이드</h3>
+          <ul class="text-xs sm:text-sm space-y-1 list-disc pl-5 text-slate-700 dark:text-slate-300">
+            <li><a href="/guides/vdot-guide.html" class="underline">VDOT란? 최근 기록으로 마라톤 페이스 정하기</a></li>
+            <li><a href="/guides/marathon-pacing-strategy.html" class="underline">이븐·네거티브·포지티브 스플릿 비교</a></li>
+            <li><a href="/guides/marathon-fueling.html" class="underline">에너지젤·수분 보급과 카페인 섭취 시점</a></li>
+            <li><a href="/guides/carb-loading.html" class="underline">카보로딩 방법과 체중별 계산</a></li>
+            <li><a href="/guides/heart-rate-zones.html" class="underline">카보넨 공식으로 심박수 존 계산하기</a></li>
+            <li><a href="/guides/how-to-use.html" class="underline">Pacecraft Runner 사용법</a></li>
+          </ul>
+        </div>
       </div>
     </section>
       </div>
@@ -1765,7 +1778,7 @@
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="text-xl">🎬</span>
                 <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-                  9. 명품 러닝 유튜브 특강 &amp; 자세·신발 추천 가이드
+                  9. 러닝 유튜브 강의 &amp; 자세·신발 영상 모음
                 </h2>
                 <span id="youtube-video-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-500/10 text-red-600 dark:text-red-400">
                   14개 영상
@@ -1781,6 +1794,7 @@
               <button
                 type="button"
                 onclick="handleClickAddYoutubeVideo()"
+                data-admin-control
                 class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold shadow-sm hover:shadow transition flex items-center gap-1.5 cursor-pointer"
                 title="승인된 구글 관리자만 신규 영상을 등록할 수 있습니다"
               >
@@ -1808,6 +1822,7 @@
                 <button
                   type="button"
                   onclick="handleClickAddYoutubeCoach()"
+                data-admin-control
                   class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                   title="관리자: 신규 공식 채널 등록"
                 >
@@ -1883,17 +1898,17 @@
               <div class="flex items-center gap-2 mb-1.5 flex-wrap">
                 <span class="text-xl">📰</span>
                 <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-                  10. 데일리 러닝 뉴스 &amp; 트렌드 핫이슈 TOP 20
+                  10. 러닝 주제별 검색 바로가기
                 </h2>
                 <span id="news-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                  TOP 20 실시간 업데이트
+                  주제별 바로가기
                 </span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  네이버 &amp; 구글 뉴스 연동
+                  외부 검색 결과로 이동
                 </span>
               </div>
               <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                실제 러너들의 네이버·티스토리 블로그 실착 리뷰, 신상 러닝화 분석, 메이저 마라톤 코스 공략, 유튜브 명품 특강을 한눈에 확인하세요!
+                러닝화 후기, 대회 코스, 훈련·영양 같은 주제를 네이버·구글·유튜브 검색 결과로 바로 열 수 있게 모았습니다. 각 카드는 이 사이트가 쓴 글이나 특정 기사의 요약이 아니라 외부 검색 결과로 가는 바로가기입니다.
               </p>
             </div>
 
@@ -1902,6 +1917,7 @@
               <button
                 type="button"
                 onclick="handleClickAddNews()"
+                data-admin-control
                 class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"
                 title="승인된 관리자만 뉴스를 직접 등록할 수 있습니다"
               >
@@ -2120,7 +2136,7 @@
 
         <!-- 하단: 관리자 전용 신규 대회 추가 섹션 -->
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-          <div class="flex items-center justify-between text-[11px]">
+          <div class="admin-only flex items-center justify-between text-[11px]">
             <span class="font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-1">
               <span>🛡️</span> 대회 추가 권한
             </span>
@@ -2133,7 +2149,7 @@
           </button>
 
           <!-- [+ 신규 대회 등록] & [선택 대회 수정] 버튼 (Firebase Google 인증 관리자 전용) -->
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="admin-only grid grid-cols-2 gap-1.5">
             <button type="button" id="right-add-race-btn" onclick="handleClickAddRaceWithAuth()" class="py-2 px-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-extrabold transition flex items-center justify-center gap-1 shadow-sm cursor-pointer">
               <span>➕ 대회 추가</span>
             </button>
@@ -2141,7 +2157,7 @@
               <span>✏️ 주소·날짜 수정</span>
             </button>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="admin-only flex items-center gap-1.5">
             <button type="button" onclick="openAdminAuthModal()" class="flex-1 py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-bold transition flex items-center justify-center gap-1 cursor-pointer">
               <span>🔑 관리자 인증</span>
             </button>
@@ -2149,8 +2165,8 @@
               🔄 초기화
             </button>
           </div>
-          <p class="text-[10px] text-slate-400 text-center leading-tight">
-            * 대회 추가는 구글 로그인으로 관리 승인받은 아이디(rkstmtk@gmail.com 외 승인 계정)만 가능합니다.
+          <p class="admin-only text-[10px] text-slate-400 text-center leading-tight">
+            * 대회 추가와 수정은 운영자 Google 계정으로 로그인했을 때만 가능합니다.
           </p>
         </div>
         <!-- 우측 사이드바: 오늘의 실시간 러닝 핫뉴스 TOP 4 위젯 (공백 완벽 채움 & 원클릭 이동) -->
@@ -2158,7 +2174,7 @@
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-1.5">
               <span class="text-sm">🔥</span>
-              <h4 class="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">오늘의 러닝 핫뉴스 TOP 4</h4>
+              <h4 class="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">러닝 주제 바로가기</h4>
             </div>
             <button type="button" onclick="switchDashboardTab('tab-news')" class="text-[10px] text-brand-600 dark:text-brand-400 font-bold hover:underline flex items-center gap-0.5 cursor-pointer">
               전체보기 ➔
@@ -2193,7 +2209,7 @@
               <span>오늘의 마라톤 골든룰</span>
             </div>
             <p class="text-[11px] leading-relaxed font-medium">
-              "초반 5km를 계획보다 10초 빠르게 달리면 후반 35km에서 10분을 잃습니다. 페이스의 절제가 완주와 서브4를 만듭니다."
+              "초반에 계획보다 빠르게 달리면 후반에 그보다 더 많은 시간을 잃기 쉽습니다. 처음 몇 km는 여유 있게 시작하세요."
             </p>
           </div>
         </div>
@@ -2214,13 +2230,16 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-4 font-bold text-slate-600 dark:text-slate-300">
-          <button type="button" data-policy="privacy" class="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-4">개인정보처리방침</button>
-          <button type="button" data-policy="terms" class="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-4">이용약관 및 면책공고</button>
-          <button type="button" data-policy="contact" class="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-4">운영자 소개·문의</button>
+          <a href="/guides/" class="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-4">러닝 가이드</a>
+          <a href="/about.html" class="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-4">사이트 소개</a>
+          <a href="/privacy.html" class="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-4">개인정보처리방침</a>
+          <a href="/terms.html" class="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-4">이용약관 및 면책 고지</a>
+          <a href="/contact.html" class="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-4">문의</a>
         </div>
       </div>
       <div class="mt-4 text-[11px] text-slate-400">
         © 2026 Pacecraft Runner. All rights reserved.
+        <button type="button" onclick="openAdminAuthModal()" class="ml-3 underline underline-offset-2 text-slate-400 hover:text-slate-600">운영자 로그인</button>
       </div>
     </footer>
 
@@ -2656,11 +2675,11 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-  <script src="./race-course.js?v=20261111-firebasefix1"></script>
-  <script src="./app.js?v=20261111-firebasefix1"></script>
-  <script src="./race-plan-ui.js?v=20261111-firebasefix1"></script>
-  <script src="./race-pro.js?v=20261111-firebasefix1"></script>
-  <script src="./race-auto.js?v=20261111-firebasefix1"></script>
+  <script src="./race-course.js?v=20261224-adsense"></script>
+  <script src="./app.js?v=20261224-adsense"></script>
+  <script src="./race-plan-ui.js?v=20261224-adsense"></script>
+  <script src="./race-pro.js?v=20261224-adsense"></script>
+  <script src="./race-auto.js?v=20261224-adsense"></script>
 
   <!-- [유튜브 인앱 재생 팝업 모달] -->
   <div id="youtube-player-modal" onclick="if(event.target === this) closeYoutubePlayer()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-5">
@@ -2690,7 +2709,7 @@
       </div>
 
       <div class="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-[11px] text-red-800 dark:text-red-200 font-bold leading-relaxed">
-        🔒 <strong>관리자 인증 완료 (rkstmtk@gmail.com 등 승인 관리자 전용)</strong><br />
+        🔒 <strong>운영자 로그인 상태에서만 저장됩니다</strong><br />
         유튜브 영상 링크를 입력하면 썸네일과 플레이어가 자동으로 연동됩니다.
       </div>
 

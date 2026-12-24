@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>카보넨 공식으로 러닝 심박수 존 계산하기 | Pacecraft Runner</title>
+<meta name="description" content="최대심박수와 안정시 심박수로 훈련 강도별 심박수 구간을 구하는 카보넨(Karvonen) 공식을 예시와 함께 설명하고, 나이로 추정한 최대심박수의 한계를 정리합니다." />
+<link rel="canonical" href="https://pacecraftrunner.vercel.app/guides/heart-rate-zones.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://pacecraftrunner.vercel.app/guides/heart-rate-zones.html" />
+<meta property="og:title" content="카보넨 공식으로 러닝 심박수 존 계산하기" />
+<meta property="og:description" content="최대심박수와 안정시 심박수로 훈련 강도별 심박수 구간을 구하는 카보넨(Karvonen) 공식을 예시와 함께 설명하고, 나이로 추정한 최대심박수의 한계를 정리합니다." />
+<meta property="og:locale" content="ko_KR" />
+<meta name="google-adsense-account" content="ca-pub-8777128879154634" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8777128879154634" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/pages.css?v=20261224" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"카보넨 공식으로 러닝 심박수 존 계산하기","description":"최대심박수와 안정시 심박수로 훈련 강도별 심박수 구간을 구하는 카보넨(Karvonen) 공식을 예시와 함께 설명하고, 나이로 추정한 최대심박수의 한계를 정리합니다.","inLanguage":"ko-KR","dateModified":"2026-12-24","mainEntityOfPage":"https://pacecraftrunner.vercel.app/guides/heart-rate-zones.html","author":{"@type":"Organization","name":"Pacecraft Runner"},"publisher":{"@type":"Organization","name":"Pacecraft Runner"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="site"><div class="in"><a class="logo" href="/">🏃 Pacecraft Runner</a><nav aria-label="사이트 메뉴"><a href="/">계산기</a><a href="/guides/">러닝 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></nav></div></header>
+<main id="content">
+<h1>카보넨 공식으로 러닝 심박수 존 계산하기</h1>
+<p class="meta">최종 수정: 2026년 12월 24일</p>
+
+<p>심박수 훈련은 페이스 대신 심장 박동으로 강도를 조절하는 방법입니다. 더운 날이나 언덕처럼 페이스가 의미를 잃는 상황에서 특히 쓸모가 있습니다. Pacecraft Runner의 심박수 존 계산기는 카보넨 공식을 씁니다.</p>
+
+<h2>카보넨 공식</h2>
+<div class="box">
+<p><strong>여유심박수(HRR)</strong> = 최대심박수 − 안정시 심박수</p>
+<p><strong>목표 심박수</strong> = 안정시 심박수 + 여유심박수 × 운동 강도(%)</p>
+</div>
+<p>안정시 심박수는 아침에 일어나 몸을 움직이기 전에 1분 동안 잰 값이 가장 정확합니다. 며칠 재서 평균을 쓰면 더 좋습니다.</p>
+
+<h2>최대심박수는 어떻게 구하나요</h2>
+<p>가장 정확한 방법은 직접 측정이지만 힘들고 위험할 수 있어, 보통 나이로 추정합니다. 이 사이트는 2007년 연구에서 제시된 <strong>207 − 0.7 × 나이</strong> 식을 씁니다. 잘 알려진 "220 − 나이"보다 나이대별 오차가 작다고 보고된 식입니다. 그래도 같은 나이에서 실제 값은 사람마다 10회 이상 차이 날 수 있으니, 시계로 측정한 값이 있다면 그 값을 쓰는 편이 낫습니다.</p>
+
+<h2>예시: 40세, 안정시 심박수 60회</h2>
+<p>최대심박수는 207 − 0.7 × 40 = 179회, 여유심박수는 179 − 60 = 119회입니다.</p>
+<table>
+<tr><th>존</th><th>강도(여유심박수 대비)</th><th>심박수</th><th>이 사이트에서 연결한 페이스</th></tr>
+<tr><td>Zone 1 회복</td><td>50~60%</td><td>120~131회</td><td>가장 느린 이지런</td></tr>
+<tr><td>Zone 2 유산소</td><td>60~70%</td><td>131~143회</td><td>이지런(E)</td></tr>
+<tr><td>Zone 3 마라톤</td><td>70~80%</td><td>143~155회</td><td>마라톤 페이스(M)</td></tr>
+<tr><td>Zone 4 역치</td><td>80~90%</td><td>155~167회</td><td>역치 페이스(T)</td></tr>
+<tr><td>Zone 5 최대</td><td>90~100%</td><td>167~179회</td><td>인터벌 페이스(I)</td></tr>
+</table>
+<p>존을 나누는 비율은 기관과 시계 브랜드마다 조금씩 다릅니다. 위 표는 이 사이트 계산기의 기준이며, 다른 앱의 존과 숫자가 다를 수 있습니다.</p>
+
+<h2>심박수가 평소보다 높게 나올 때</h2>
+<ul>
+<li>더위, 탈수, 수면 부족, 카페인, 감기 기운이 있으면 같은 페이스에서도 심박수가 올라갑니다.</li>
+<li>손목 광학 센서는 추운 날이나 팔을 크게 흔들 때 부정확할 수 있습니다. 가슴 스트랩이 더 정확합니다.</li>
+<li>평소와 다른 가슴 통증, 어지럼, 숨참이 있으면 즉시 멈추고 의료진의 진료를 받으세요.</li>
+</ul>
+
+<p><a class="cta" href="/">심박수 존 계산하기</a></p>
+
+<h2>참고 자료</h2>
+<ol class="src">
+<li>Karvonen MJ, Kentala E, Mustala O. The effects of training on heart rate; a longitudinal study. <em>Ann Med Exp Biol Fenn</em>. 1957;35(3):307–315.</li>
+<li>Gellish RL, et al. Longitudinal modeling of the relationship between age and maximal heart rate. <em>Med Sci Sports Exerc</em>. 2007;39(5):822–829.</li>
+<li>Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. <em>J Am Coll Cardiol</em>. 2001;37(1):153–156.</li>
+</ol>
+<h2>다른 가이드</h2><ul><li><a href="/guides/vdot-guide.html">VDOT란? 최근 기록으로 마라톤 페이스를 정하는 방법</a></li><li><a href="/guides/marathon-pacing-strategy.html">마라톤 페이스 전략: 이븐·네거티브·포지티브 스플릿 비교</a></li><li><a href="/guides/marathon-fueling.html">마라톤 에너지젤·수분 보급 기본: 시간당 탄수화물과 카페인</a></li><li><a href="/guides/carb-loading.html">마라톤 카보로딩(탄수화물 로딩) 방법과 체중별 계산</a></li><li><a href="/guides/how-to-use.html">Pacecraft Runner 사용법: 기록 입력부터 대회 당일 계획표까지</a></li></ul>
+</main>
+<footer class="site"><div class="in">
+<p><a href="/about.html">소개</a><a href="/guides/">러닝 가이드</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a><a href="/contact.html">문의</a></p>
+<p>이 사이트의 계산 결과와 글은 일반적인 참고 정보이며, 의학적 진단이나 개인 맞춤 처방을 대신하지 않습니다.</p>
+<p>© 2026 Pacecraft Runner</p>
+</div></footer>
+</body>
+</html>
